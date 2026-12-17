@@ -51,7 +51,7 @@ Reach out on [LinkedIn](https://www.linkedin.com/in/derrick-chambers-2145a259/) 
 
 :::{.credential}
 [**Institut National de l'Environnement Industriel et Risques**]{.institution} &nbsp;·&nbsp; France\
-[Postdoc &nbsp;·&nbsp; Jan 2026 – present]{.role}
+[Research Engineer &nbsp;·&nbsp; Jan 2026 – present]{.role}
 :::
 
 :::{.credential}
