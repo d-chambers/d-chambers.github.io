@@ -23,11 +23,11 @@ park:{n:'Old Park',cost:0,d:'Sleepy lawns and a fountain.',w:{city:30,moss:26,cl
 harbour:{n:'Windy Harbour',cost:150,d:'Crates to hide behind, and stormier birds.',w:{cloud:18,ember:14,frost:28,storm:22,gold:7,city:8,ghost:3},ground:'#d9b98a',sky:'#86c5d8',grass:'#a9a452',sun:1},
 garden:{n:'Moonlit Garden',cost:600,d:'Night-time hedges where the rarest pigeons nest.',w:{moon:34,ghost:20,gold:16,storm:12,moss:10,prism:8},ground:'#2f6b66',sky:'#17324f',grass:'#1f4f55',sun:0}};
 const CUPS=[
-{n:'Rooftop sprint',fee:5,win:[30,14,6,0],len:6200,gap:570,v:[222,238],xp:35,kinds:['roof','balloon'],sky:['#4fb3bf','#ffd3a8']},
-{n:'City dash',fee:15,win:[80,36,15,0],len:8200,gap:420,v:[256,274],xp:50,kinds:['roof','balloon','crane'],sky:['#e8785f','#ffd98f']},
-{n:'Moonlit grand prix',fee:40,win:[190,85,35,0],len:9800,gap:380,v:[290,310],xp:75,kinds:['roof','balloon','crane','hawk'],sky:['#122b4a','#3f7f97'],night:1},
-{n:'Storm crown',fee:120,win:[520,220,90,0],len:11200,gap:345,v:[322,342],xp:110,kinds:['roof','crane','hawk','cloud','balloon'],sky:['#2b3b4c','#7d95a0'],night:1,rain:1},
-{n:'Festival flight',fee:0,win:[2000,0,0,0],len:12400,gap:370,v:[296,312],champ:347,xp:150,kinds:['roof','balloon','crane','hawk'],sky:['#1d2350','#c4587e'],night:1,fest:1}];
+{n:'Rooftop sprint',w:{spd:1},need:3,wait:75,say:'Any racer can do well.',skill:'speed',fee:5,win:[30,14,6,0],len:6200,gap:570,v:[235,252],xp:35,kinds:['roof','balloon'],sky:['#4fb3bf','#ffd3a8']},
+{n:'City dash',w:{spd:.8,mag:.2},need:5.6,wait:100,say:'Speed counts most.',skill:'speed',fee:15,win:[75,34,14,0],len:8200,gap:420,v:[269,289],xp:50,kinds:['roof','balloon','crane'],sky:['#e8785f','#ffd98f']},
+{n:'Moonlit grand prix',w:{mag:.6,spd:.4},need:7.4,wait:125,say:'Magic counts most.',skill:'magic',fee:40,win:[160,72,30,0],len:9800,gap:380,v:[296,316],xp:75,kinds:['roof','balloon','crane','hawk'],sky:['#122b4a','#3f7f97'],night:1},
+{n:'Storm crown',w:{smt:.6,spd:.4},need:8.4,wait:150,say:'Smarts count most.',skill:'smarts',fee:90,win:[340,145,60,0],len:11200,gap:345,v:[309,327],xp:110,kinds:['roof','crane','hawk','cloud','balloon'],sky:['#2b3b4c','#7d95a0'],night:1,rain:1},
+{n:'Festival flight',need:9,wait:180,say:'Speed, magic and smarts all count.',skill:'all-round skill',w:{spd:.34,mag:.33,smt:.33},fee:0,win:[2000,0,0,0],len:12400,gap:370,v:[283,298],champ:331,xp:150,kinds:['roof','balloon','crane','hawk'],sky:['#1d2350','#c4587e'],night:1,fest:1}];
 const NAMES='Biscuit Pip Waffles Coo-per Pebble Marmalade Dumpling Professor Tuppence Sprocket Noodle Clementine Bagel Figaro Duchess Peanut Admiral Crumpet Olive Zephyr Button Mango Gus Truffle Pickle Juniper Tater Maple Doodle Rhubarb Comet Toffee'.split(' ');
 const LET=[['Baker Juno','the lighthouse','The sourdough has started talking. Please advise.','storm'],['A small dragon','Grandma','I ate all my soup. I also ate the bowl.','snow'],['The clockmaker','City Hall','The big clock is eight minutes shy today.','busy'],['Wizard Osric','the house next door','Sorry about your shed. It will be a shed again by Friday.','fragile'],['Captain Bell','the harbour','Home by supper. Bringing a squid. A polite one.','storm'],['The librarian','the moon','Your book is four hundred years overdue.','night'],['A shy knight','the florist','The daisies were for you.','woods'],['Chef Pim','the market','Send forty turnips. Do not ask.','busy'],['The Queen','the best baker in town','One bun. Top secret.','royal'],['The ice cream van','the beach','One scoop enclosed. Please hurry.','cold'],['A princess','the tallest tower','Rope ladder to follow. Bring snacks.','locked'],['An owl','another owl','Who?','night'],['Old Oak','Young Oak','Stand up straight, dear.','woods'],['The glassblower','the museum','This one is a teapot. Probably.','fragile'],['A snowman','the weather office','Is it true about spring?','cold'],['The King','the Queen','Did you take my bun?','royal'],['A yeti','the barber','Just a trim this time.','snow'],['The wizard school','the locksmith','We have turned all the keys into newts.','locked']];
 const WHO=['The Queen','Professor Plume','The Mayor','A travelling circus','The Duke of Crumbs','A famous painter','The Pigeon Society','Captain Bell'];
@@ -35,9 +35,10 @@ const DECO={flowers:{n:'Flower boxes',cost:150,d:'The loft stays tidy twice as l
 
 // riv = rival speed, hit = speed kept after a bump, see = how alert wild pigeons are, net = extra reach, miss = chance of getting lost, cost = landmark prices
 const DIFF={
-easy:{n:'Easy',d:'Calm pigeons, gentle rivals and cheaper landmarks.',riv:.92,hit:.65,ring:1.4,see:.5,net:.5,time:115,miss:.15,spawn:14,visits:9,cost:.6,ease:.02},
-medium:{n:'Medium',d:'A fair challenge. A good place to start.',riv:.97,hit:.52,ring:1.15,see:.6,net:.22,time:100,miss:.3,spawn:24,visits:6,cost:1,ease:.025},
-hard:{n:'Hard',d:'Sharp-eyed pigeons, fast rivals and pricey landmarks.',riv:1.02,hit:.42,ring:1,see:1.12,net:0,time:85,miss:1,spawn:24,visits:3,cost:1.3,ease:0}};
+easy:{n:'Easy',skill:1,pay:1,d:'Calm pigeons, gentle rivals, longer lives and cheaper landmarks.',riv:.92,hit:.65,ring:1.4,see:.5,net:.5,time:115,miss:.15,spawn:14,life:1.3,gym:1.3,visits:9,cost:.6,ease:.02},
+medium:{n:'Medium',skill:1,pay:1,d:'A fair challenge. A good place to start.',riv:.97,hit:.52,ring:1.15,life:1,gym:1,see:.6,net:.22,time:100,miss:.3,spawn:24,visits:6,cost:1,ease:.025},
+hard:{n:'Hard',skill:1,pay:1,d:'Sharp-eyed pigeons, fast rivals, shorter careers and pricey landmarks.',riv:1.005,hit:.42,ring:1,life:.85,gym:.8,see:1.12,net:0,time:85,miss:1,spawn:24,visits:3,cost:1.3,ease:0},
+expert:{n:'Expert',d:'For grown-ups. Only clever flying wins, wild pigeons warn each other, and rivals improve each time you beat them.',climb:.008,skill:2.2,pay:.85,riv:1.1,hit:.4,ring:.95,life:.85,gym:.62,see:1.35,alarm:1,net:0,time:85,miss:1.1,spawn:24,visits:3,cost:1.2,ease:0}};
 // Landmarks are the way to win: each needs something done and a lot of coins
 const LAND={
 clock:{n:'Clock Tower',cost:2500,d:'Its bell once called every messenger home.',need:'Deliver 8 Clock Tower letters',max:8,x:300},
@@ -69,13 +70,24 @@ moon:'<path d="M103-9A13 13 0 1 0 107 11 11 11 0 0 1 103-9Z" fill="#fff3b0"/>',
 ghost:'<g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M6 82q8-7 15 0t15 0"/><path d="M0 92q8-7 15 0t15 0"/></g>',
 gold:'<path d="M84 16L81-3 90 5 96-9 102 5 110-2 107 17Z" fill="#fff2ad" stroke="#cb8c1d" stroke-width="2"/>',
 prism:'<g fill="none" stroke-width="5"><path d="M80 14a17 17 0 0 1 34 0" stroke="#ff5d5d"/><path d="M85 14a12 12 0 0 1 24 0" stroke="#ffd257"/><path d="M90 14a7 7 0 0 1 14 0" stroke="#3fc48c"/></g>'};
+// Ageing. life is the age in years when each kind usually retires. Only the things a pigeon does make it older
+const LIFE={city:12,moss:17,cloud:12,ember:9,frost:16,storm:10,moon:15,ghost:18,gold:12,prism:14},YEARS={race:.3,mail:.22,gym:.18,egg:.4};
+const spanOf=s=>+(LIFE[s]*rnd(.9,1.1)).toFixed(1);
+// Well fed, happy pigeons age at about two thirds of the pace of hungry, sad ones
+const pace=b=>1.3-.6*(b.food+b.mood)/200;
+const elder=b=>b.age>=b.span*.8,stage=b=>b.age<b.span*.25?'Young':elder(b)?'Elder':'Grown-up';
+// What a pigeon would like to do when it retires: its own leaning, nudged by the life it leads
+const DREAM={coach:{n:'becoming a gym coach',did:'become a gym coach'},nest:{n:'a quiet nest full of chicks',did:'settle down and raise chicks'},country:{n:'a cottage in the countryside',did:'fly off to a cottage in the countryside'}};
+function dream(b){const l=b.life,t=l.race+l.mail+l.gym+l.egg*4+6,w={coach:(l.race*.4+l.gym)/t,nest:l.egg*15/t,country:l.mail*.55/t};w[b.lean]+=.52;return Object.keys(w).sort((x,y)=>w[y]-w[x])[0]}
+const POST=['The barley is tall and nobody is in a hurry.','I have taught the sheep to coo. They are not very good.','There is a duck here who says she knows you.','I had a nap, and then another nap. Lovely.','The stars are very big out here.','I won the village cake contest. I ate the cake.','A scarecrow and I are now best friends.','I tell the lambs about our adventures every night.'];
 let uid=0;
 // o.fly tucks the legs and flaps, o.sad droops, o.wing fixes the wing's vertical scale for canvas frames
+// o.old adds an elder's white brows and reading glasses
 // o.mix paints a hatched pigeon's wings and collar in its other parent's colours, o.gear dresses it
 function bird(s,o={}){const m=SP[o.mix],p=m?{...SP[s],w:m.w,k:m.k}:SP[s],i='b'+uid++;return `<svg xmlns="http://www.w3.org/2000/svg" class="bird ${o.fly?'fly':''} ${o.sad?'sad':''}" viewBox="-4 -14 128 112" ${o.wing!=null?'width="256" height="224"':''} aria-hidden="true" ${s==='ghost'?'opacity=".85"':''}><clipPath id="${i}"><path d="M16 60C22 36 48 31 66 35 82 38 96 40 101 46 101 70 80 87 56 85 34 84 18 74 16 60Z"/></clipPath>
 ${o.fly?'':'<g class="legs" fill="none" stroke="#f0647f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M54 82v13h7M67 82v13h7"/></g>'}<path d="M26 54L-2 48 1 65 28 70Z" fill="${p.w}"/>
 <g clip-path="url(#${i})"><path d="M0 0H124V98H0Z" fill="${p.c}"/><path d="M10 70Q58 88 106 58V98H10Z" fill="${p.w}" opacity=".5"/></g>
-<g class="head"><path d="M68 40C74 34 78 27 80 21 83 11 97 9 104 17 110 24 107 33 104 39 102 44 102 48 100 56 88 62 72 54 68 40Z" fill="${p.c}"/><path d="M75 34Q88 45 104 38 102 46 101 55 86 60 70 46 70 39 75 34Z" fill="${p.k}" opacity=".85"/><path d="M107 25L121 30 107 33Z" fill="#3b3340"/><circle cx="107" cy="25" r="3.4" fill="#fff"/><circle cx="97" cy="23" r="5.4" fill="#ff9d2e"/><circle cx="98" cy="23" r="3" fill="#17121b"/><circle cx="99" cy="22" r="1" fill="#fff"/><path class="lid" d="M91 23a6 6 0 0 1 12 0z" fill="${p.w}"/>${EXTRA[s]}</g>
+<g class="head"><path d="M68 40C74 34 78 27 80 21 83 11 97 9 104 17 110 24 107 33 104 39 102 44 102 48 100 56 88 62 72 54 68 40Z" fill="${p.c}"/><path d="M75 34Q88 45 104 38 102 46 101 55 86 60 70 46 70 39 75 34Z" fill="${p.k}" opacity=".85"/><path d="M107 25L121 30 107 33Z" fill="#3b3340"/><circle cx="107" cy="25" r="3.4" fill="#fff"/><circle cx="97" cy="23" r="5.4" fill="#ff9d2e"/><circle cx="98" cy="23" r="3" fill="#17121b"/><circle cx="99" cy="22" r="1" fill="#fff"/><path class="lid" d="M91 23a6 6 0 0 1 12 0z" fill="${p.w}"/>${EXTRA[s]}${o.old?'<path d="M88 13q8-6 17 0" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>'+(o.gear==='goggles'?'':'<path d="M89 24L74 20" stroke="#7c4a35" stroke-width="2.5"/><circle cx="98" cy="24" r="8.5" fill="#fff" fill-opacity=".18" stroke="#7c4a35" stroke-width="2.5"/>'):''}</g>
 <g class="wing" ${o.wing!=null?`transform="translate(0 46) scale(1 ${o.wing}) translate(0 -46)"`:''}><path d="M20 56C32 39 58 41 71 52 66 72 38 78 20 56Z" fill="${p.w}"/><path d="M33 62l8-14M44 66l9-17" stroke="${p.k}" stroke-width="4" stroke-linecap="round"/></g>${WEAR[o.gear]||''}</svg>`.replace(o.wing!=null?/<path class="lid"[^>]*>/:/$^/,'')}
 
 // All sound is generated here, so there are no audio files to load

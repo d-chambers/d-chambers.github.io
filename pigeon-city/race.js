@@ -2,6 +2,8 @@
 "use strict";
 const RH=440;
 // D is the difficulty, flops is how many times in a row the player has lost this cup
+// How well a pigeon suits a race: each cup weighs speed, magic and smarts differently
+const fit=(b,cup)=>{const w=CUPS[cup].w;return b.spd*(w.spd||0)+b.mag*(w.mag||0)+b.smt*(w.smt||0)};
 function raceNew(b,cup,others,D=DIFF.medium,flops=0){const pace0=D.riv*(1-Math.min(4,flops)*D.ease);
 const c=CUPS[cup],obs=[],rings=[],winds=[],path=[{x:0,y:200}];let x=820,n=0;
 while(x<c.len-420){const k=pick(c.kinds);let safe;
@@ -15,10 +17,10 @@ if(n++%2){const up=Math.random()<.5,wx=x+130;winds.push({x:wx,w:430,y:up?40:250,
 x+=c.gap+rnd(-25,45)}
 path.push({x:c.len+500,y:200});
 const champ=c.champ&&(b.s==='prism'?'gold':'prism'),rs=others||Object.keys(SP).filter(k=>k!==b.s).sort(()=>Math.random()-.5).slice(0,3).map((s,i)=>champ&&i===2?champ:s),nm=['Baron','Zippy','Mabel','Socks','Turbo','Edna'].filter(q=>q!==b.name).sort(()=>Math.random()-.5);
-return{cup,b,D,s:b.s,t:-3,x:0,y:200,vy:0,v:0,mix:b.mix,gear:b.gear,charge:b.gear==='charm'?1.34:1,base:(203+b.spd*flyMood(b)*8.6)*(b.gear==='goggles'?1.04:1),st:100,mag:30,combo:0,best:0,coins:0,inv:0,boost:0,free:0,gold:0,slow:0,shake:0,ev:[],wind:0,draft:0,len:c.len,obs,rings,winds,path,used:0,hits:0,
-pw:(.8+b.mag*magicMood(b)*.05)*(1+SP[b.s].r*.13),riv:rs.map((s,i)=>({s,n:champ&&i===2?'Countess Coo':nm[i],x:-30-i*25,y:120+i*90,v:pace0*(champ&&i===2?c.champ:c.v[0]+(c.v[1]-c.v[0])*i/2),f:rnd(0,6),o:(i-1)*34}))}}
+return{cup,b,D,s:b.s,t:-3,x:0,y:200,vy:0,v:0,mix:b.mix,gear:b.gear,old:elder(b),charge:b.gear==='charm'?1.34:1,base:(226+fit(b,cup)*flyMood(b)*6)*(b.gear==='goggles'?1.04:1),st:100,mag:30,spare:0,combo:0,best:0,coins:0,inv:0,boost:0,free:0,gold:0,slow:0,shake:0,ev:[],wind:0,draft:0,len:c.len,obs,rings,winds,path,used:0,hits:0,
+pw:(.7+b.mag*magicMood(b)*.085)*(1+SP[b.s].r*.13),riv:rs.map((s,i)=>({s,n:champ&&i===2?'Countess Coo':nm[i],x:-30-i*25,y:120+i*90,v:pace0*(champ&&i===2?c.champ:c.v[0]+(c.v[1]-c.v[0])*i/2),f:rnd(0,6),o:(i-1)*34}))}}
 const pathY=(R,x)=>{const p=R.path;let i=1;while(i<p.length-1&&p[i].x<x)i++;const a=p[i-1],b=p[i],t=clamp((x-a.x)/(b.x-a.x),0,1);return a.y+(b.y-a.y)*(t*t*(3-2*t))};
-function raceMagic(R){if(R.t<0||R.over||R.mag<100)return false;R.mag=0;R.used++;R.ev.push('magic');cast(R,SP[R.s].kind,1);if(R.mix&&SP[R.mix].kind!==SP[R.s].kind)cast(R,SP[R.mix].kind,.5);return true}
+function raceMagic(R){if(R.t<0||R.over||R.mag<100)return false;R.mag=R.spare;R.spare=0;R.used++;R.ev.push('magic');const k=1+Math.min(R.combo,10)*.03*R.D.skill;if(R.combo>4)R.ev.push('streak');cast(R,SP[R.s].kind,k);if(R.mix&&SP[R.mix].kind!==SP[R.s].kind)cast(R,SP[R.mix].kind,.5*k);return true}
 // f is the strength: hatched pigeons add half of their other parent's magic
 function cast(R,k,f){const pw=R.pw*f;
 if(k==='dash')R.boost=f+.75*pw;if(k==='slow')R.slow=1.1*f+1.35*pw;if(k==="rest"){R.st=100;R.free=1.4*f+2.1*pw}if(k==='blink'){R.x+=235*pw;R.inv=Math.max(R.inv,1);R.ev.push('blink')}if(k==='gold')R.gold=1.2*f+2.3*pw}
@@ -34,10 +36,10 @@ if(hold&&!climb)R.vy-=330*dt;
 R.vy=clamp(R.vy,-250,265);R.y+=R.vy*dt;if(R.y<18){R.y=18;R.vy=Math.max(0,R.vy)}if(R.y>RH-22){R.y=RH-22;R.vy=Math.min(0,R.vy);R.v-=R.v*.55*dt}
 const pace=c=>R.base*c;let aim=pace(1);R.wind=0;for(const w of R.winds)if(R.x>w.x&&R.x<w.x+w.w&&R.y>w.y&&R.y<w.y+w.h){R.wind=w.tail?1:-1;aim*=w.tail?1.34:.76}
 R.draft=0;for(const r of R.riv){const d=r.x-R.x;if(d>25&&d<190&&Math.abs(r.y-R.y)<42)R.draft=1}
-if(R.draft)aim*=1.08;if(R.boost)aim*=1.5;if(R.free)aim*=1.42;if(R.gold)aim*=1.25;
+if(R.draft)aim*=1+.16*R.D.skill;if(R.boost)aim*=1.5;if(R.free)aim*=1.42;if(R.gold)aim*=1.25;
 if(!climb)R.st=Math.min(100,R.st+dt*(R.draft?38:17));
 R.v+=(aim-R.v)*(R.boost?5:1.5)*dt+(R.vy>0?R.vy*.36:R.vy*.2)*dt;R.x+=R.v*dt;
-for(const r of R.rings)if(!r.got&&!r.miss){const m=R.gold?1.8:R.D.ring;if(Math.abs(r.x-R.x)<26*m&&Math.abs(r.y-R.y)<36*m){r.got=1;R.combo++;R.best=Math.max(R.best,R.combo);R.mag=Math.min(100,R.mag+(9+Math.min(R.combo,8))*R.charge);R.v+=9;if(R.gold)R.coins+=2;R.ev.push('ring')}else if(r.x<R.x-60){r.miss=1;R.combo=0}}
+for(const r of R.rings)if(!r.got&&!r.miss){const m=R.gold?1.8:R.D.ring;if(Math.abs(r.x-R.x)<26*m&&Math.abs(r.y-R.y)<36*m){r.got=1;R.combo++;R.best=Math.max(R.best,R.combo);R.mag+=(9+Math.min(R.combo,8))*R.charge;if(R.mag>100){R.spare=Math.min(50,R.spare+R.mag-100);R.mag=100}R.v+=(8+Math.min(R.combo,10)*3)*R.D.skill;if(R.gold)R.coins+=2;R.ev.push('ring')}else if(r.x<R.x-60){r.miss=1;R.combo=0}}
 for(const o of R.obs){if(o.k==='hawk'){o.x-=55*dt*(o.x-R.x<900);const y=o.y+Math.sin(R.t*2+o.f)*55;o.y0=y-18;o.y1=y+18}
 if(!o.hit&&!R.inv&&R.x+20>o.x&&R.x-20<o.x+o.w&&R.y+13>o.y0&&R.y-13<o.y1){o.hit=1;if(R.boost){R.ev.push('smash');continue}R.v*=R.D.hit;R.inv=1.1;R.combo=0;R.shake=.35;R.hits++;R.vy=R.y<(o.y0+o.y1)/2?-140:140;R.ev.push('bump')}}
 for(const r of R.riv){const band=1+clamp((R.x-r.x)/5000,-.05,.06);r.x+=(r.v*band+Math.sin(R.t*.9+r.f)*16)*(R.slow?.58:1)*dt;r.y+=(clamp(pathY(R,r.x+60)+r.o+Math.sin(R.t*2+r.f)*14,30,400)-r.y)*3*dt}
@@ -47,7 +49,7 @@ if(R.x>=R.len){R.place=R.riv.filter(r=>r.done).length;R.over=1;R.ev.push('end')}
 const Race={R:null,held:false};{
 let cv,g,W,H,z,raf=0,last=0,done,parts=[],msg='',msgT=0,imgs={};
 const FR=[1,.35,-.35,-1.1];
-const frames=(s,o={})=>imgs[s+o.mix+o.gear]||(imgs[s+o.mix+o.gear]=FR.map(w=>{const c=document.createElement('canvas'),i=new Image();c.width=256;c.height=224;i.onload=()=>{c.getContext('2d').drawImage(i,0,0,256,224);c.ready=1};i.src='data:image/svg+xml,'+encodeURIComponent(bird(s,{fly:1,wing:w,mix:o.mix,gear:o.gear}));return c}));
+const frames=(s,o={})=>imgs[s+o.mix+o.gear+!!o.old]||(imgs[s+o.mix+o.gear+!!o.old]=FR.map(w=>{const c=document.createElement('canvas'),i=new Image();c.width=256;c.height=224;i.onload=()=>{c.getContext('2d').drawImage(i,0,0,256,224);c.ready=1};i.src='data:image/svg+xml,'+encodeURIComponent(bird(s,{fly:1,wing:w,mix:o.mix,gear:o.gear,old:o.old}));return c}));
 const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=r.width*d;cv.height=r.height*d;z=cv.height/RH;W=cv.width/z;H=RH;if(W<560){z=cv.width/560;W=560}};
 const say=(m,t=1)=>{msg=m;msgT=t;$('hudmsg').textContent=m};
 const puff=(x,y,c,n)=>{if(calm())n=Math.ceil(n/4);for(let i=0;i<n;i++)parts.push({x,y,vx:rnd(-140,140),vy:rnd(-160,90),t:rnd(.4,.9),c})};
@@ -75,7 +77,7 @@ for(const r of R.rings){const x=r.x-cam;if(r.got||x<-40||x>W+40)continue;g.lineW
 const fx=R.len-cam;if(fx<W+40)for(let i=0;i<22;i++)for(let j=0;j<2;j++)rect((i+j)%2?'#fff':'#092c37',fx+j*20,i*20,20,20);
 for(const r of R.riv){const x=r.x-cam;if(x>-60&&x<W+60){if(R.slow){g.fillStyle='#bfeaffaa';g.beginPath();g.arc(x,r.y,40,0,7);g.fill()}drawBird(r.s,x,r.y,0,R.t+r.f+9,1);text(r.n,x,r.y-36,14,'#fff','center')}else if(x>=W+60)text('▸ '+r.n,W-10,clamp(r.y,60,390),14,'#fff','right')}
 const px=R.x-cam;if(R.boost||R.free||R.gold){g.fillStyle=R.boost?'#ffb14aaa':R.gold?'#ffe07aaa':'#c9f7b5aa';for(let i=1;i<5;i++){g.beginPath();g.arc(px-i*20,R.y+Math.sin(R.t*20+i)*5,24-i*4,0,7);g.fill()}}
-if(R.draft){g.strokeStyle='#ffffffaa';g.lineWidth=2;for(let i=-1;i<2;i++){g.beginPath();g.moveTo(px+40,R.y+i*14);g.lineTo(px+80,R.y+i*14);g.stroke()}}
+if(R.draft){g.strokeStyle='#8ff0d2';g.lineWidth=5;g.lineCap='round';for(let i=-1;i<2;i++){const q=(R.t*160+i*14)%30;g.beginPath();g.moveTo(px+46+q,R.y+i*16);g.lineTo(px+78+q,R.y+i*16);g.stroke()}g.lineCap='butt'}
 g.globalAlpha=R.inv&&Math.floor(R.t*14)%2?.45:1;g.fillStyle='#ffffff55';g.beginPath();g.arc(px,R.y,42,0,7);g.fill();drawBird(R.s,px,R.y,R.vy,Math.max(0,R.t+3),Race.held||R.t<0,R);g.globalAlpha=1;
 parts=parts.filter(p=>(p.t-=dt)>0);for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=300*dt;rect(p.c,p.x-cam,p.y,6,6)}
 if(c.rain){g.strokeStyle='#dbeaf055';g.lineWidth=2;g.beginPath();for(let i=0;i<60;i++){const x=((i*83-R.t*420)%W+W)%W,y=(i*59+R.t*700)%H;g.moveTo(x,y);g.lineTo(x-7,y+17)}g.stroke()}
@@ -86,10 +88,12 @@ const mx=W*.45,mw=W*.33;rect('#092c37aa',mx,18,mw,6);for(const r of[...R.riv,R])
 if(R.t<0){text(String(Math.ceil(-R.t)),W/2,H/2,90,'#ffe07a','center');text(touch()?'Hold to climb. Let go to dive.':'Hold space to climb. Let go to dive.',W/2,H/2+46,Math.min(24,W/24),'#fff','center')}else if((msgT-=dt)>0)text(msg,W/2,96,30,'#fff','center')}
 function tick(t){const R=Race.R;if(!R)return;if(Race.paused){last=t;raf=requestAnimationFrame(tick);return}const dt=Math.min(.04,(t-last)/1000||0);last=t;raceStep(R,dt/2,Race.held);raceStep(R,dt/2,Race.held);
 for(const e of R.ev.splice(0)){if(e==='beep')snd.beep();if(e==='go'){snd.go();say('Fly!')}if(e==='launch')say('Perfect start!',1.2);if(e==='ring'){snd.ring(R.combo);puff(R.x,R.y,'#ffe07a',4);if(R.mag>=100&&!R.told){R.told=1;say('Magic is ready!',1.4)}}if(e==='bump'){snd.bump();say('Bonk!');puff(R.x,R.y,SP[R.s].c,14)}if(e==='smash'){snd.bump();say('Smash!');puff(R.x,R.y,'#a4493d',18)}if(e==='magic'){snd.magic();R.told=0;say(SP[R.s].pow+'!',1.3);puff(R.x,R.y,SP[R.s].k,24)}
+if(e==='streak')say('Streak magic! '+SP[R.s].pow+'!',1.4);
 if(e==='end'){draw(dt);Race.held=false;const f=done;done=null;f(R);return}}
 if(R.wind!==R.w0){if(R.wind===1)say('Tailwind!',.8);if(R.wind===-1)say('Headwind, change height!',.9);R.w0=R.wind}
 if(Race.held&&Math.floor(R.t*4)!==Math.floor((R.t-dt)*4))snd.flap();
-$('magicb').disabled=R.mag<100;draw(dt);if(!R.over)raf=requestAnimationFrame(tick)}
+if(R.draft&&msgT<=0&&R.t>(R.said||0)){R.said=R.t+5;say('Slipstream!',.8)}
+$('magicb').disabled=R.mag<100;$('magicb').classList.toggle('hot',R.mag>=100&&R.combo>4);draw(dt);if(!R.over)raf=requestAnimationFrame(tick)}
 Race.start=(b,cup,cb,D,flops)=>{cv=$('c2');g=cv.getContext('2d');Race.R=raceNew(b,cup,null,D,flops);frames(b.s,Race.R);Race.R.riv.forEach(r=>frames(r.s));Race.held=Race.paused=false;done=cb;parts=[];msg='';size();last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)};
 Race.frames=frames;Race.stop=()=>{cancelAnimationFrame(raf);Race.R=null;Race.held=false};Race.magic=()=>Race.R&&raceMagic(Race.R);
 addEventListener('resize',()=>{if(Race.R){size();draw(0)}});}
