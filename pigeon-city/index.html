@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Pigeon City</title>
+<meta name="description" content="Pigeon City, a cosy game about catching, raising and racing magic pigeons to bring a city's landmarks back to life.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Pigeon City</h1><div class="purse"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#d99a26"/><circle cx="12" cy="11" r="9" fill="#ffe07a"/><path d="M8 13c3 2 7 0 8-5-4-1-7 1-8 5z" fill="#d99a26"/></svg><b id="coins"></b> coins</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l3 14H3z" fill="#e7a55e"/><path d="M7 7l-2-4h14l-2 4z" fill="#ffd9a0"/><ellipse cx="12" cy="15" rx="3" ry="4" fill="#7c3228"/></svg><b id="seeds"></b> seed</span><button id="mute" class="alt"></button></div></header>
+<nav id="nav" aria-label="Places"></nav>
+<div class="scene" id="scene"></div>
+<section id="goal" aria-label="Current goal"></section>
+<main class="panel" id="panel"></main>
+<div id="play" hidden><div id="endsky"></div><canvas id="c3" role="img" aria-label="The park"></canvas><canvas id="c2" role="img" aria-label="The sky over Pigeon City"></canvas><div class="hud"><span id="hudl"></span><span id="hudr"></span><button id="quit" class="alt">Pause</button></div><div id="hudmsg" role="status"></div>
+<div id="stick" aria-hidden="true"><i></i></div>
+<div class="acts" id="pacts"><button id="throwb" class="alt">Throw<small>Hold F</small></button><button id="netb">Net<small>Space</small></button></div>
+<div class="acts" id="racts"><button id="magicb" class="alt">Magic<small>M</small></button><button id="climbb">Climb<small>Hold space</small></button></div></div>
+<dialog id="card" aria-labelledby="cardh"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="data.js"></script><script src="race.js"></script><script src="game.js"></script><script src="festival.js"></script>
+<script src="three.min.js"></script><script src="park.js"></script><script>boot()</script>
+</body></html>

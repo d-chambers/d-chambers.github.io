@@ -146,3 +146,32 @@ table thead {
 .callout {
   border-radius: 6px;
 }
+
+/* ── Game cards ──────────────────────────────────────── */
+#listing-games .quarto-grid-link,
+#listing-games .quarto-grid-link:hover {
+  color: inherit !important;
+  text-decoration: none;
+}
+
+#listing-games .card {
+  overflow: hidden;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+#listing-games .quarto-grid-link:is(:hover, :focus-visible) .card {
+  border-color: var(--accent);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 15%);
+}
+
+#listing-games .card-img-top img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.game-credit {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}

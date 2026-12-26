@@ -1,0 +1,23 @@
+---
+title: "Games"
+toc: false
+listing:
+  id: games
+  contents: "contents.yml"
+  sort: false
+  type: grid
+  grid-columns: 3
+  grid-item-align: left
+  image-height: auto
+  max-description-length: 400
+  fields: [image, title, description]
+  sort-ui: false
+  filter-ui: false
+---
+
+These games run in your browser, with nothing to install. Pick one to play.
+
+::: {#games}
+:::
+
+[The Stardude picture is from [The Ur-Quan Masters](https://sc2.sourceforge.net/) and [MegaMod](https://github.com/JHGuitarFreak/UQM-MegaMod), under [CC BY-NC-SA 2.5](https://creativecommons.org/licenses/by-nc-sa/2.5/).]{.game-credit}

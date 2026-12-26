@@ -1,5 +1,7 @@
 project:
   type: website
+  resources:
+    - pigeon-city/*
 
 website:
   title: "Derrick"
@@ -16,6 +18,9 @@ website:
 
       - text: List
         file: list/Awesome.qmd
+
+      - text: Games
+        file: games/games.qmd
 
       - text: Mental Check-In
         href: /cognitive-test/index.html
