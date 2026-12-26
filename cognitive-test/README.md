@@ -23,7 +23,7 @@ cp -R cognitive-test/dist/. _site/cognitive-test/
 python3 -m http.server --directory _site
 ```
 
-Open the navbar link from the site homepage. GitHub Actions runs the app tests and build, renders Quarto, adds the app to the existing Pages artifact, and deploys on pushes to `main` or manual runs. The Pages source is GitHub Actions. Relative links support both the domain root and repository subpaths.
+Open Games from the navbar, then the Mental Check-In card. The card links to the published app; the local copy is at `/cognitive-test/`. GitHub Actions runs the app tests and build, renders Quarto, adds the app to the existing Pages artifact, and deploys on pushes to `main` or manual runs. The Pages source is GitHub Actions. Relative links support both the domain root and repository subpaths.
 
 ## Data and interpretation
 

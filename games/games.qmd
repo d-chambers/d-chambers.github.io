@@ -6,7 +6,7 @@ listing:
   contents: "contents.yml"
   sort: false
   type: grid
-  grid-columns: 3
+  grid-columns: 2
   grid-item-align: left
   image-height: auto
   max-description-length: 400

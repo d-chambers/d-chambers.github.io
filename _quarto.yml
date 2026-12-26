@@ -22,9 +22,6 @@ website:
       - text: Games
         file: games/games.qmd
 
-      - text: Mental Check-In
-        href: /cognitive-test/index.html
-
     right:
 
       - icon: github
