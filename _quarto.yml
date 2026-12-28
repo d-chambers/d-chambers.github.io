@@ -19,8 +19,8 @@ website:
       - text: List
         file: list/Awesome.qmd
 
-      - text: Games
-        file: games/games.qmd
+      - text: Apps
+        file: apps/apps.qmd
 
     right:
 
