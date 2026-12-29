@@ -27,3 +27,9 @@
   image: stardude.jpg
   image-alt: "The title screen, with Earth, a red planet and starships"
   description: "The Ur-Quan Masters, the open source version of the 1992 classic Star Control II. Explore the galaxy, talk to strange aliens, gather allies and free Earth. HD graphics and voices are optional. For a computer with a keyboard."
+
+- title: "Polkadot's Rodent Utopia"
+  path: https://derchambers.com/pokedot/
+  image: pokedot.jpg
+  image-alt: "Polkadot, a black cat with a white bib and a red collar, sits beside a red chicken coop with two eyes shining in the doorway"
+  description: "Polkadot the cat thinks rodents need jobs and an education, not a trap. Knock them dizzy, scoop them up with a net and chase off the bugs, in a side-scrolling brawler for a computer or a phone. Half finished: three levels to play so far."
