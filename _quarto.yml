@@ -19,9 +19,6 @@ website:
       - text: List
         file: list/Awesome.qmd
 
-      - text: Apps
-        file: apps/apps.qmd
-
     right:
 
       - icon: github

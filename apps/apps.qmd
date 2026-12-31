@@ -1,7 +1,12 @@
 ---
 title: "Apps"
 aliases:
+  - /apps/index.html
   - /games/games.html
+# Not in the menu, the site search or search engines: open it at /apps
+search: false
+include-in-header:
+  text: '<meta name="robots" content="noindex">'
 toc: false
 listing:
   id: apps
